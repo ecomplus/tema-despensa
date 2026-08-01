@@ -1,9 +1,21 @@
 ---
 import type { CmsFields, InferCmsOutput } from '@@sf/content';
 import { bannerListCmsField } from '@@sf/composables/use-banner';
-import BannerPictures from '@@sf/components/BannerPictures.astro';
-import Banner from '~/components/Banner.vue';
+import Picture from '@@sf/components/Picture.astro';
 
+/*
+ * Grade de banners de categoria — variante Despensa (alimentício).
+ *
+ * NÃO usa o `Banner.vue` do starter: com `title`/`subtitle` ele entra em modo
+ * `hasHeader` e vira grid de duas colunas (imagem | texto com `p-12
+ * xl:ps-32`), desenhado para banner de largura total. Numa coluna de 1/3
+ * desta grade o texto quebra uma palavra por linha e a imagem encolhe — era o
+ * defeito reportado. Aqui é card: imagem em proporção fixa, legenda abaixo.
+ *
+ * Idioma do nicho (referência: mercearia natural): 3:2 horizontal, legenda
+ * sobre faixa creme com moldura suave — a estética é de prateleira e etiqueta,
+ * não de editorial.
+ */
 export const cmsFields = ({
   banners: {
     required: true,
@@ -16,12 +28,36 @@ const { banners = [] } = Astro.props;
 ---
 
 <section class="ui-section">
-  <ul class="flex flex-wrap gap-4 lg:flex-nowrap">
+  <ul class="grid grid-cols-1 gap-5 sm:grid-cols-3">
     {banners.map((banner) => (
-      <li class="lg:flex-1 [&_img]:w-full [&_img]:object-cover">
-        <Banner {...banner}>
-          <BannerPictures {...banner} slot="picture" />
-        </Banner>
+      <li>
+        <a
+          href={banner.href || '#'}
+          class="group block overflow-hidden rounded-lg border border-base-200
+          bg-base-50 transition hover:border-primary"
+        >
+          <Picture
+            src={banner.img}
+            alt={banner.alt || ''}
+            widths={[400, 640, 828]}
+            sizes="(min-width: 640px) 33vw, 100vw"
+            loading="lazy"
+            class="aspect-[3/2] w-full object-cover transition-transform
+            duration-500 group-hover:scale-105"
+          />
+          {(banner.title || banner.subtitle) && (
+            <div class="px-4 py-3.5">
+              {banner.title && (
+                <h3 class="font-brand text-lg font-bold text-base-900">
+                  {banner.title}
+                </h3>
+              )}
+              {banner.subtitle && (
+                <p class="mt-0.5 text-sm text-base-600">{banner.subtitle}</p>
+              )}
+            </div>
+          )}
+        </a>
       </li>
     ))}
   </ul>

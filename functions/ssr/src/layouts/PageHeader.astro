@@ -15,6 +15,43 @@ const {
 const { getInlineClientJS } = await useSharedData({ field: 'categories' });
 ---
 
+<!--
+  Header TRANSPARENTE sobre o hero — arquétipo "full-width com conteúdo na
+  frente" (referência: tiasonia.com.br). Só na home: fora dela não há hero
+  atrás e o texto branco ficaria ilegível.
+
+  DOIS DEFEITOS CORRIGIDOS AQUI, ambos da primeira versão:
+
+  1. A tarja (PitchBar) ficava FORA do wrapper absoluto, então o header subia
+     por cima dela e o menu colava no topo. Agora tarja e header estão dentro
+     do mesmo wrapper: a tarja mantém o fundo próprio e o header vem logo
+     abaixo, sem sobreposição.
+
+  2. `[&_header_h3]:text-white` pegava TAMBÉM os `h3` dentro do painel branco
+     do submenu — branco sobre branco, links invisíveis. O seletor de reset
+     abaixo devolve a cor escura para tudo que estiver dentro de `.bg-white`
+     (o painel), com `!` para vencer a especificidade.
+
+  O gradiente escuro é seguro de contraste: foto de ambiente clara (sofá bege,
+  parede branca) não garante legibilidade de texto branco por si só.
+-->
+<div class:list={[isHomepage && [
+  'absolute inset-x-0 top-0 z-50',
+  /* Scrim: foto clara de ambiente não garante contraste para texto branco. */
+  'before:pointer-events-none before:absolute before:inset-x-0 before:top-0',
+  'before:-z-10 before:h-52 before:bg-gradient-to-b',
+  'before:from-black/60 before:to-transparent',
+  /* Respiro abaixo da tarja — sem isso ícones e menu colam nela. */
+  '[&>header]:!pt-6 [&>header]:md:!pt-8',
+  '[&_header]:!bg-transparent [&_header]:!shadow-none',
+  '[&_header_i]:text-white [&_header_h3]:text-white [&_header_a]:text-white',
+  '[&_header_img]:brightness-0 [&_header_img]:invert',
+  /* Reset do painel branco do submenu: sem isto é branco sobre branco. */
+  '[&_header_.bg-white]:!text-base-700',
+  '[&_header_.bg-white_h3]:!text-base-900',
+  '[&_header_.bg-white_a]:!text-base-800',
+  '[&_header_.bg-white_img]:!brightness-100 [&_header_.bg-white_img]:!invert-0',
+]]}>
 <slot name="pitch-bar">
   {(pitchBar.slides.length > 1 || isPreview)
     ? <PitchBar {...pitchBar} client:sf="lazy" />
@@ -28,12 +65,13 @@ const { getInlineClientJS } = await useSharedData({ field: 'categories' });
         <Picture
           src={settings.logo}
           alt={settings.name}
-          widths={[300]}
+          widths={[480]}
           fetchpriority="high"
           loading="eager"
-          class="mx-auto max-w-[150px] hover:drop-shadow-sm"
+          class="mx-auto max-w-[210px] hover:drop-shadow-sm"
         />
       </LogoHeading>
     </a>
   </Fragment>
 </ShopHeader>
+</div>

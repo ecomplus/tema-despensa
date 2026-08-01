@@ -1,0 +1,112 @@
+---
+/*
+ * Seção de vitrine específica do nicho alimentício.
+ *
+ * Portada das particularidades levantadas em
+ * `www.e-com.plus/src/components/alimenticio/vitrine/` (ValidadeELote,
+ * FiltrosDieteticos, JanelaDeEntrega, Reposicao, ReceitasECestas). Lá elas são
+ * blocos de página de venda; aqui viram a vitrine da própria loja.
+ *
+ * Registrada como seção customizada `c:nicho-alimenticio` em `_Sections.astro`
+ * — e não como HTML dentro de `content/pages/home.json` — porque o UnoCSS só
+ * varre `src/**`. Classe escrita em JSON de conteúdo não gera CSS.
+ *
+ * TODO: validar — diferente da vitrine de beleza, este conjunto não veio de
+ * levantamento de temas campeões do nicho. É proposta a partir do que o
+ * produto exige (perecibilidade, restrição alimentar, cadeia fria, recompra) e
+ * precisa ser confrontada com lojas reais antes de virar roadmap.
+ *
+ * TODO: os links apontam para rotas de busca que só existem depois de o
+ * catálogo ter as categorias/especificações correspondentes cadastradas.
+ */
+export type Props = { cmsPreview?: Record<string, unknown> };
+
+const restricoes = [
+  { label: 'Sem glúten', href: '/s/sem-gluten' },
+  { label: 'Vegano', href: '/s/vegano' },
+  { label: 'Sem lactose', href: '/s/sem-lactose' },
+  { label: 'Zero açúcar', href: '/s/zero-acucar' },
+  { label: 'Orgânico', href: '/s/organico' },
+  { label: 'Integral', href: '/s/integral' },
+];
+
+const garantias = [
+  {
+    title: 'Validade e lote na página do produto',
+    text: 'Você vê a validade mínima garantida antes de comprar, não depois de '
+      + 'abrir a caixa. Item perto do vencimento vai para a vitrine de ofertas '
+      + 'com o prazo declarado.',
+  },
+  {
+    title: 'Despacho do centro mais próximo',
+    text: 'O frete sai do estoque regional mais viável para o seu CEP. Menos '
+      + 'tempo em trânsito é menos risco para o produto — e menos custo para '
+      + 'você.',
+  },
+  {
+    title: 'Embalagem pensada para o trajeto',
+    text: 'Perecível e frágil viajam protegidos. Se chegar fora do padrão, a '
+      + 'troca é nossa e não começa com você provando nada.',
+  },
+];
+---
+
+<section class="ui-section">
+  <div class="mx-auto max-w-screen-xl px-4">
+
+    <div class="mb-10">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">
+        Compre pelo que você come
+      </p>
+      <h2 class="text-2xl font-bold text-base-900 md:text-3xl">
+        Filtre por restrição, não por categoria
+      </h2>
+      <p class="mt-3 max-w-2xl text-base-700">
+        Quem tem restrição alimentar não navega por prateleira: navega pelo que
+        pode comer. Todo o catálogo é etiquetado na origem.
+      </p>
+      <ul class="mt-6 flex flex-wrap gap-3">
+        {restricoes.map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              class="inline-block rounded-full border border-base-200 bg-base-50
+              px-4 py-2 text-sm font-medium text-base-800 transition
+              hover:border-primary hover:text-primary"
+            >{label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {garantias.map(({ title, text }) => (
+        <div class="rounded border border-base-200 bg-base-50 p-6">
+          <h3 class="font-semibold text-base-900">{title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-base-700">{text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-6 rounded bg-primary p-8 text-white
+      md:flex-row md:items-center md:justify-between"
+    >
+      <div class="max-w-xl">
+        <h3 class="text-xl font-bold md:text-2xl">
+          Café, granola e azeite acabam todo mês
+        </h3>
+        <p class="mt-2 text-white/90">
+          Programe a reposição, escolha a cadência e receba com desconto. Pausa,
+          adia ou cancela sozinho pelo painel — sem falar com ninguém.
+        </p>
+      </div>
+      <a
+        href="/assine"
+        class="inline-block shrink-0 rounded bg-white px-6 py-3 text-center
+        font-semibold text-primary transition hover:bg-base-100"
+      >Ver como funciona</a>
+    </div>
+
+  </div>
+</section>

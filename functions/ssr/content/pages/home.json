@@ -1,63 +1,94 @@
 {
-  "metaTitle": "",
-  "metaDescription": "",
+  "metaTitle": "Despensa — mercearia de verdade, entregue em casa",
+  "metaDescription": "Granolas, mercearia, cestas e itens de consumo com validade declarada, filtro por restrição alimentar e reposição programada. Frete grátis a partir de R$ 129.",
   "hero": {
     "autoplay": 9000,
     "slides": [
       {
         "startsAt": "",
         "endsAt": "",
-        "img": "/img/uploads/rect89.webp",
-        "alt": "Headset banner",
-        "mobileImg": "/img/uploads/headphone.webp",
-        "href": "/headset",
-        "title": "20% off on first purchase",
-        "subtitle": "At demoStore you can shop the best tech of 2023. Enjoy and get 10% off on your first purchase!",
-        "buttonLink": "/",
-        "buttonText": "See"
+        "img": "/img/uploads/hero-granola-desk.jpg",
+        "mobileImg": "/img/uploads/hero-granola-mob.jpg",
+        "alt": "Tigela de granola com iogurte, morangos, mirtilos e amoras",
+        "href": "",
+        "title": "Comida que você reconhece no rótulo",
+        "subtitle": "Granolas, castanhas e mercearia com origem declarada e validade visível antes da compra.",
+        "buttonLink": "/s/granolas",
+        "buttonText": "Ver granolas"
       },
       {
         "startsAt": "",
         "endsAt": "",
-        "img": "/img/uploads/rect859.png",
-        "alt": "",
-        "mobileImg": "",
+        "img": "/img/uploads/hero-reposicao-desk.jpg",
+        "mobileImg": "/img/uploads/hero-reposicao-mob.jpg",
+        "alt": "Potes de vidro com grãos, cereais e leguminosas alinhados em prateleira",
         "href": "",
-        "title": "",
-        "subtitle": "",
-        "buttonLink": "",
-        "buttonText": ""
+        "title": "O que acaba todo mês não devia ser recomprado todo mês",
+        "subtitle": "Programe a reposição, escolha a cadência e economize até 15%. Pausa e cancelamento pelo painel, sem falar com ninguém.",
+        "buttonLink": "/assine",
+        "buttonText": "Assinar e economizar"
       }
     ]
   },
   "sections": [
     {
       "type": "product-shelf",
-      "collectionIdAndInfo": null,
-      "sort": "-price_discount,-sales",
-      "title": "",
+      "collectionIdAndInfo": "6a6cef1c4043b535fb40472c:categories:Granolas e cereais:/granolas-e-cereais",
+      "sort": "-sales",
+      "title": "Os que mais saem da despensa",
       "isHeadless": false,
       "isShuffle": false,
       "limit": 12,
       "page": 1
     },
     {
+      "type": "c:nicho-alimenticio"
+    },
+    {
       "type": "banners-grid",
       "banners": [
         {
-          "img": "/img/uploads/rect8589.png",
-          "href": ""
+          "img": "/img/uploads/banner-mercearia.jpg",
+          "alt": "Potes de vidro com temperos, grãos e ervas",
+          "href": "/s/mercearia",
+          "title": "Mercearia",
+          "subtitle": "Grãos, farinhas e temperos a granel"
         },
         {
-          "img": "/img/uploads/passion.webp",
-          "href": ""
+          "img": "/img/uploads/banner-cestas.jpg",
+          "alt": "Cesta de presente montada com biscoitos, doces e itens de mercearia",
+          "href": "/s/cestas",
+          "title": "Cestas e kits",
+          "subtitle": "Para presentear ou montar a sua"
         },
         {
-          "img": "/img/uploads/rect89.webp",
-          "href": "",
-          "mobileImg": "/img/uploads/headphone.webp"
+          "img": "/img/uploads/banner-assinatura.jpg",
+          "alt": "Cereais e granola em potes de vidro, sem embalagem plástica",
+          "href": "/assine",
+          "title": "Assine e economize",
+          "subtitle": "Até 15% em itens de reposição"
         }
       ]
+    },
+    {
+      "type": "product-shelf",
+      "collectionIdAndInfo": "6a6cef1f4043b535fb40474c:categories:Mercearia:/mercearia",
+      "sort": "-_id",
+      "title": "Chegou agora",
+      "isHeadless": false,
+      "isShuffle": false,
+      "limit": 8,
+      "page": 1
+    },
+    {
+      "type": "product-shelf",
+      "collectionIdAndInfo": "6a6cef1c4043b535fb40472c:categories:Granolas e cereais:/granolas-e-cereais",
+      "sort": "-price_discount",
+      "title": "Perto do vencimento, longe do lixo",
+      "isHeadless": false,
+      "isShuffle": false,
+      "limit": 8,
+      "page": 1
     }
   ]
 }

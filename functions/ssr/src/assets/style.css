@@ -1,3 +1,25 @@
+/*
+ * Design system da variante Despensa (alimentício).
+ * Referência de mercado: Mundo Verde / Zona Cerealista — mercearia natural.
+ *
+ * O starter entrega `.ui-title` em `font-black italic`, e é ele que faz toda
+ * loja derivada do template parecer com as outras por mais que a cor mude.
+ * Aqui o idioma é de armazém: slab serif com peso, caixa normal, botão de
+ * canto suave com sombra curta, selo de restrição em pílula.
+ *
+ * ATENÇÃO — `customCode.css` do CMS não funciona hoje: em
+ * `@cloudcommerce/storefront/layouts/Base.astro` a injeção é
+ * `<style>{customCode.css}</style>`, e o Astro não interpola expressão dentro
+ * de `<style>` (sai a string literal na página). Por isso as variáveis de
+ * fonte ficam aqui, e não no CMS. A fonte em si é baixada pelo
+ * `customCode.htmlHead`, que usa `set:html` e funciona.
+ */
+
+:root {
+  --custom-font-sans: 'Karla';
+  --font-brand: 'Bitter', Georgia, serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -21,26 +43,26 @@ a, button, button > *, [role=button], [role=button] > * {
 }
 
 [class*=ui-btn] {
-  @apply inline-block text-base font-medium px-4 py-2 rounded
-  border-2 border-transparent underline-offset-4 decoration-2
-  shadow focus:ring-1 focus:ring-offset-1 active:ring-2;
+  @apply inline-block text-base font-semibold px-5 py-2.5 rounded-lg
+  border border-transparent underline-offset-4 decoration-2
+  shadow-sm focus:ring-1 focus:ring-offset-1 active:ring-2;
 }
 .ui-btn-sm {
-  @apply text-sm px-3 py-1.5 border-1;
+  @apply text-sm px-3.5 py-1.5;
 }
 .ui-btn-lg {
-  @apply text-lg font-bold px-6 py-3 lg:text-base lg:py-2.5 active:ring-3;
+  @apply text-lg px-7 py-3.5 lg:text-base lg:py-3 active:ring-3;
 }
 .ui-btn-primary {
   @apply primary border-primary hover:primary-bold ring-primary/30;
 }
 .ui-btn-secondary {
-  @apply bg-secondary-100/50 text-secondary border-secondary
+  @apply bg-secondary-100/60 text-secondary-900 border-secondary
   hover:secondary ring-secondary/30;
 }
 .ui-btn-contrast {
   @apply bg-white text-primary hover:bg-primary-100 ring-white/30
-  decoration-primary-300 underline shadow-none;
+  decoration-primary-300 shadow-none;
 }
 .ui-btn-danger {
   @apply bg-danger-50 text-danger-700 border-danger-100
@@ -48,16 +70,18 @@ a, button, button > *, [role=button], [role=button] > * {
   hover:border-danger-600 ring-danger-600/30;
 }
 
+/* Slab serif com peso, sem itálico: tom de armazém, não de outlet. */
 .ui-text-brand, .ui-title {
-  @apply font-brand font-black italic;
+  @apply font-brand font-bold not-italic;
 }
 .ui-title {
-  @apply text-3xl xl:text-5xl text-balance;
+  @apply text-3xl xl:text-[2.5rem] leading-tight tracking-[-0.01em] text-balance;
 }
 
+/* Selo em pílula: é como restrição alimentar é sinalizada no nicho. */
 [class*=ui-badge] {
-  @apply text-center px-2.5 py-0.5 rounded-md font-semibold
-  inline-block bg-secondary-200 text-secondary-900;
+  @apply text-center px-3 py-0.5 rounded-full text-xs font-semibold
+  inline-block bg-secondary-100 text-secondary-900;
 }
 [class*=ui-badge-pill] {
   @apply text-sm leading-relaxed py-0 rounded-full;
@@ -71,7 +95,7 @@ a, button, button > *, [role=button], [role=button] > * {
 
 .ui-alert {
   @apply bg-warning-100 text-warning-800 border-warning-200
-  border text-base rounded px-4 py-3;
+  border text-base rounded-lg px-4 py-3;
 }
 
 [class*=ui-section] {
@@ -80,7 +104,7 @@ a, button, button > *, [role=button], [role=button] > * {
   xl:max-w-[min(80rem,calc(100vw-6rem))];
 }
 .ui-section {
-  @apply my-6 md:my-8;
+  @apply my-8 md:my-12;
 }
 .ui-section-slim {
   @apply my-3;

@@ -1,8 +1,8 @@
 {
-  "name": "@ecomplus/store",
+  "name": "@ecomplus/store-despensa",
   "private": true,
   "type": "module",
-  "description": "E-Com Plus Cloud Commerce starter store",
+  "description": "Loja demo de nicho alimentício (marca Despensa) sobre o starter Cloud Commerce",
   "scripts": {
     "dev": "cloudcommerce",
     "logs": "cloudcommerce logs",

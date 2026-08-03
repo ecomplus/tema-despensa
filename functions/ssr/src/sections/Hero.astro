@@ -1,4 +1,16 @@
 ---
+/*
+  HERO CHEIO + FAIXA DE PROCEDÊNCIA — nicho alimentício (ref.: Tia Sônia).
+
+  Este é um dos dois temas que MANTÊM o carrossel de imagem cheia, e por um
+  motivo: o header aqui é transparente e vive sobre o hero. Trocar por um
+  hero em colunas (como Alinhavo ou Prumo) deixaria o header pairando sobre
+  fundo branco e derrubaria o arquétipo inteiro.
+
+  O que diferencia do Morada, o outro tema com carrossel, é a faixa colada
+  embaixo: em comida a objeção de entrada é procedência e validade, não
+  preço. Ela fica na primeira dobra em vez do rodapé.
+*/
 import type { InferCmsOutput } from '@@sf/content';
 import { pageHeroCmsFields, usePageHero } from '@@sf/layouts/use-page-main';
 import BannerPictures from '@@sf/components/BannerPictures.astro';
@@ -10,6 +22,11 @@ type HeroContent = InferCmsOutput<typeof cmsFields>;
 const { routeContext } = Astro.locals;
 const heroSlider = (await usePageHero({ routeContext })).heroSlider satisfies HeroContent;
 const { slides = [], ...props } = heroSlider;
+const selos = [
+  { t: 'Origem declarada', d: 'Produtor e lote impressos no rótulo' },
+  { t: 'Validade visível', d: 'Data mínima garantida antes da compra' },
+  { t: 'Sem lista oculta', d: 'Ingredientes completos na página' },
+];
 ---
 
 {slides.length > 0 && <>
@@ -26,4 +43,16 @@ const { slides = [], ...props } = heroSlider;
     {slides[9] && <BannerPictures slot="picture-9" {...slides[9]} index={9} />}
     <!-- https://github.com/withastro/astro/issues/5066#issuecomment-1277998365 -->
   </HeroSlider>
+
+  <div class="border-b border-base-200 bg-base-50">
+    <div class="mx-auto grid w-full gap-4 px-5 py-5 md:grid-cols-3
+      xl:max-w-[82rem]">
+      {selos.map((s) => (
+        <div class="border-s-2 border-primary ps-4">
+          <h2 class="font-brand text-base text-base-900">{s.t}</h2>
+          <p class="mt-0.5 text-sm leading-snug text-base-600">{s.d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
 </>}

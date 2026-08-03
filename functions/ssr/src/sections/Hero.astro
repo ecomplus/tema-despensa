@@ -20,6 +20,7 @@ export const cmsFields = pageHeroCmsFields;
 
 type HeroContent = InferCmsOutput<typeof cmsFields>;
 const { routeContext } = Astro.locals;
+const { isHomepage } = routeContext;
 const heroSlider = (await usePageHero({ routeContext })).heroSlider satisfies HeroContent;
 const { slides = [], ...props } = heroSlider;
 const selos = [
@@ -30,7 +31,7 @@ const selos = [
 ---
 
 {slides.length > 0 && <>
-  <HeroSlider {...props} {slides} client:sf="lazy">
+  <HeroSlider {...props} {slides} headerOverlap={isHomepage} client:sf="lazy">
     {slides[0] && <BannerPictures slot="picture-0" {...slides[0]} index={0} />}
     {slides[1] && <BannerPictures slot="picture-1" {...slides[1]} index={1} />}
     {slides[2] && <BannerPictures slot="picture-2" {...slides[2]} index={2} />}

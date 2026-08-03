@@ -7,7 +7,7 @@
         class="shrink-0 basis-full"
       >
         <Banner
-          v-bind="{ ...slide, headingTag: i === 0 ? 'h2' : 'h3' }"
+          v-bind="{ ...slide, headingTag: i === 0 ? 'h2' : 'h3', headerOverlap }"
           class="w-screen max-w-screen-2xl"
         >
           <template #picture>
@@ -50,8 +50,13 @@ import Banner from '~/components/Banner.vue';
 export type Props = {
   autoplay?: number;
   slides: UseBannerProps[];
+  /* Home: o header transparente fica por cima e não empurra o hero. */
+  headerOverlap?: boolean;
 }
-defineProps<Props>();
+withDefaults(defineProps<Props>(), {
+  autoplay: undefined,
+  headerOverlap: false,
+});
 const isMounted = ref(false);
 onMounted(() => { isMounted.value = true; });
 </script>

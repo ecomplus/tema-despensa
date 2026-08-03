@@ -12,9 +12,19 @@
     >
       <slot name="picture" />
     </ALink>
+    <!--
+      `headerOverlap`: o header é transparente e fica ABSOLUTO sobre o hero na
+      home, então não empurra nada. Sem reserva de espaço, um título de três
+      linhas cresce para cima e passa por baixo do logo. Reservamos aqui, na
+      coluna de texto, e não no grid inteiro — a imagem precisa continuar
+      encostando no topo, senão o arquétipo do header transparente se perde.
+
+      144px = tarja (~28) + header (pt-8 + logo de 50 + pb-5 = 102) e uma folga.
+    -->
     <div
       v-if="hasHeader"
       class="mb-3 p-12 sm:mb-0 xl:ps-32"
+      :class="headerOverlap ? 'sm:pt-36' : null"
     >
       <Component
         v-if="parsedTitle"
@@ -45,9 +55,12 @@ import {
 
 export type Props = UseBannerProps & {
   headingTag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  /* Reserva espaço para o header transparente sobreposto. Ver comentário no template. */
+  headerOverlap?: boolean;
 }
 const props = withDefaults(defineProps<Props>(), {
   headingTag: 'h3',
+  headerOverlap: false,
 });
 const {
   hasHeader,

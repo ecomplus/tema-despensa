@@ -7,10 +7,22 @@
       isSticky ? 'py-2 shadow backdrop-blur-md md:py-3' : 'py-3 sm:py-4 md:py-5',
     ]"
   >
+    <!--
+      No desktop o menu fica COLADO NO LOGO, à esquerda — não centralizado.
+      Na home o header é transparente sobre o hero, e o hero é dividido: bloco
+      de cor à esquerda, foto à direita. Menu centralizado cai em cima da foto,
+      onde o contraste depende da imagem do slide. Encostado à esquerda ele cai
+      sobre o bloco de cor, onde o contraste é previsível.
+
+      Por isso o lg volta a ser flex (o md é grid de 3 colunas com
+      `justify-between`, que espalharia): logo e menu empilham à esquerda e o
+      grupo de ícones é empurrado com `ml-auto`.
+    -->
     <div class="mx-auto flex w-screen grid-flow-col
       grid-cols-3 items-center justify-between px-1 sm:pl-2 sm:pr-2.5 md:grid
-      lg:w-[calc(100vw-1rem)] lg:auto-cols-max lg:grid-cols-none lg:px-1
-      xl:max-w-[82rem] 2xl:max-w-[85rem]">
+      lg:flex lg:w-[calc(100vw-1rem)] lg:auto-cols-max lg:grid-cols-none
+      lg:justify-start lg:gap-8 lg:px-1 xl:max-w-[82rem] xl:gap-10
+      2xl:max-w-[85rem]">
       <div class="basis-1/4 lg:hidden">
         <button
           class="my-1 px-2"
@@ -31,7 +43,7 @@
         class="hidden lg:block"
       />
       <div class="flex basis-1/4
-        items-center justify-end gap-3 px-2 text-base-800 lg:gap-4">
+        items-center justify-end gap-3 px-2 text-base-800 lg:ml-auto lg:gap-4">
         <form action="/s" method="get" class="relative">
           <label for="HeaderSearch" class="sr-only">
             {{ $t.i19searchProducts }}

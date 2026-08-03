@@ -35,6 +35,10 @@
           <CartItem :item="item" class="mb-3 rounded-sm bg-white p-3" />
         </li>
       </ul>
+      <CartSuggestedProducts
+        v-if="suggestedProductIds.length"
+        :ordered-product-ids="suggestedProductIds"
+      />
     </article>
     <footer class="border-t border-base-200 px-5 py-4">
       <div class="rounded-sm bg-success-50 px-3 py-2 text-xs text-success-800">
@@ -71,6 +75,8 @@ import { shoppingCart, totalItems } from "@@sf/state/shopping-cart";
 import CheckoutLink from "@@sf/components/CheckoutLink.vue";
 import Prices from "~/components/Prices.vue";
 import CartItem from "~/components/CartItem.vue";
+import CartSuggestedProducts from "~/components/CartSuggestedProducts.vue";
+import { suggestedProductIds } from "~/state/cart-suggested-products";
 
 const emit = defineEmits(["close"]);
 </script>

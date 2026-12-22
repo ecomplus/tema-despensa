@@ -1,13 +1,7 @@
 {
   "sections": [
     {
-      "type": "search-showcase",
-      "fixedParams": {
-        "categories.name": [
-          "Granolas e cereais",
-          "Mercearia"
-        ]
-      }
+      "type": "search-showcase"
     }
   ]
 }

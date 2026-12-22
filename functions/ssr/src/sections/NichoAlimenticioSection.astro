@@ -16,7 +16,7 @@ import { anexarSpecs, medidaSpec, textoSpec } from '~/lib/specs';
 export type Props = { cmsPreview?: Record<string, unknown> };
 
 const { routeContext } = Astro.locals;
-const escopo = await lerEscopoBusca(routeContext.getContent);
+const escopo = await lerEscopoBusca(routeContext);
 const [categoria] = [escopo?.['categories.name'] || []].flat();
 let itens: Array<{ nome: string, href: string, peso: string, preco: number, por100: number }> = [];
 try {

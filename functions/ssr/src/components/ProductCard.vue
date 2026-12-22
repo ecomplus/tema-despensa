@@ -11,8 +11,9 @@
   Ele fica FORA do `ALink`: input dentro de `<a>` navega ao clicar, e a moldura
   do card por isso passou do link para a div que envolve os dois.
 
-  ATENÇÃO: os selos são estáticos. Ligar de verdade depende de as restrições
-  estarem cadastradas como especificação de produto. Consta nas pendências.
+  Os selos vêm de `specifications.restricao` e o preço por 100 g é calculado de
+  `specifications.peso`. Selo de alergênico NUNCA pode ter valor padrão: "sem
+  glúten" num produto com aveia é risco à saúde de quem compra.
 -->
 <template>
   <article
@@ -43,7 +44,7 @@
           </span>
         </div>
 
-        <div class="flex grow flex-col justify-between p-4">
+        <div class="flex grow flex-col p-4 [&>:last-child]:mt-auto">
           <component
             :is="headingTag"
             class="line-clamp-2 text-sm font-medium leading-snug no-underline"
@@ -51,9 +52,9 @@
           >
             {{ title }}
           </component>
-          <ul class="mt-2 flex flex-wrap gap-1">
+          <ul v-if="selos.length" class="mt-2 flex flex-wrap gap-1">
             <li
-              v-for="selo in ['Sem glúten', 'Vegano']"
+              v-for="selo in selos"
               :key="selo"
               class="rounded-full bg-secondary-100 px-2 py-0.5
               text-[0.625rem] font-semibold text-secondary-900"
@@ -62,6 +63,9 @@
           <div class="pt-2.5">
             <div v-if="isActive" class="[&_*]:font-semibold">
               <Prices :product="product" />
+              <p v-if="precoPorMedida" class="mt-0.5 text-xs text-base-500">
+                {{ precoPorMedida }}
+              </p>
             </div>
             <span v-else class="bg-warning-100 text-warning-700 ui-badge">
               {{ !isInStock ? $t.i19outOfStock : $t.i19inactive }}
@@ -78,9 +82,10 @@
           <QuantitySelector v-model="quantityToAdd" />
           <button
             class=":uno: w-full ui-btn-sm ui-btn-primary"
+            :aria-label="`${$t.i19addToCart}: ${title}`"
             @click.stop.prevent="loadToCart(quantityToAdd)"
           >
-            {{ $t.i19addToCart }}
+            Adicionar
           </button>
         </div>
       </div>
@@ -89,10 +94,12 @@
 </template>
 
 <script setup lang="ts">
+import { formatMoney, price as getPrice } from '@ecomplus/utils';
 import {
   type Props as UseProductCardProps,
   useProductCard,
 } from '@@sf/composables/use-product-card';
+import { listaSpec, medidaSpec, useSpecs } from '~/lib/specs';
 import Prices from '~/components/Prices.vue';
 import QuantitySelector from '~/components/QuantitySelector.vue';
 
@@ -115,5 +122,15 @@ const {
   isFailedToCart,
 } = useProductCard(props as UseProductCardProps);
 const card = ref<HTMLElement | null>(null);
+
+const specs = useSpecs(product);
+const selos = computed(() => listaSpec(specs.value, 'restricao').slice(0, 2));
+const precoPorMedida = computed(() => {
+  const medida = medidaSpec(specs.value, 'peso');
+  if (!medida) return '';
+  const valor = formatMoney((getPrice(product) / medida.base) * 100);
+  return `${valor} por 100 ${medida.isVolume ? 'ml' : 'g'}`;
+});
+
 const quantityToAdd = ref(1);
 </script>

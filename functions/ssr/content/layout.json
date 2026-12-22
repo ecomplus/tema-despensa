@@ -20,8 +20,8 @@
         "html": "<b>5% de desconto</b> no Pix <d-md>em todo o site</d-md>"
       },
       {
-        "href": "/assine",
-        "html": "<b>Assine e economize</b> <d-md>— até 15% em itens de reposição</d-md>"
+        "href": "/p/assinatura",
+        "html": "<b>Assine e economize</b> <d-md>em itens de reposição</d-md>"
       }
     ],
     "inlineMenuCategories": {
@@ -31,7 +31,23 @@
       ],
       "random": 0
     },
-    "isAlphabeticalSortSubmenu": false
+    "isAlphabeticalSortSubmenu": false,
+    "custom": {
+      "atalhos": [
+        {
+          "title": "Sem glúten",
+          "href": "/mercearia?f%5Cspecifications.restricao.value=sem%20gluten"
+        },
+        {
+          "title": "Vegano",
+          "href": "/mercearia?f%5Cspecifications.restricao.value=vegano"
+        },
+        {
+          "title": "Integral",
+          "href": "/granolas-e-cereais?f%5Cspecifications.restricao.value=integral"
+        }
+      ]
+    }
   },
   "footer": {
     "categoriesList": {

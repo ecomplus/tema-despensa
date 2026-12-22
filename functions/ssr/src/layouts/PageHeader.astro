@@ -2,6 +2,7 @@
 import usePageHeader from '@@sf/layouts/use-page-header';
 import useSharedData from '@@sf/composables/use-shared-data';
 import Picture from '@@sf/components/Picture.astro';
+import { lerEscopoBusca } from '~/lib/escopo-busca';
 import PitchBar from '~/components/PitchBar.vue';
 import ShopHeader from '~/components/ShopHeader.vue';
 
@@ -12,6 +13,9 @@ const {
   pitchBar,
   shopHeader,
 } = await usePageHeader({ routeContext });
+const layoutContent = await routeContext.getContent('layout') as Record<string, any>;
+const atalhos = layoutContent.header.custom?.atalhos || [];
+const escopoBusca = await lerEscopoBusca(routeContext.getContent);
 const { getInlineClientJS } = await useSharedData({ field: 'categories' });
 ---
 
@@ -38,7 +42,8 @@ const { getInlineClientJS } = await useSharedData({ field: 'categories' });
 <div class:list={[isHomepage && [
   'absolute inset-x-0 top-0 z-50',
   /* Scrim: foto clara de ambiente não garante contraste para texto branco. */
-  'before:pointer-events-none before:absolute before:inset-x-0 before:top-0',
+  /* `content-empty` é obrigatório: sem ele o pseudo-elemento não existe. */
+  'before:content-empty before:pointer-events-none before:absolute before:inset-x-0 before:top-0',
   'before:-z-10 before:h-52 before:bg-gradient-to-b',
   'before:from-black/60 before:to-transparent',
   /* Respiro abaixo da tarja — sem isso ícones e menu colam nela. */
@@ -49,29 +54,30 @@ const { getInlineClientJS } = await useSharedData({ field: 'categories' });
   /* Reset do painel branco do submenu: sem isto é branco sobre branco. */
   '[&_header_.bg-white]:!text-base-700',
   '[&_header_.bg-white_h3]:!text-base-900',
+  '[&_header_.bg-white_i]:!text-base-600',
   '[&_header_.bg-white_a]:!text-base-800',
   '[&_header_.bg-white_img]:!brightness-100 [&_header_.bg-white_img]:!invert-0',
 ]]}>
-<slot name="pitch-bar">
-  {(pitchBar.slides.length > 1 || isPreview)
-    ? <PitchBar {...pitchBar} client:sf="lazy" />
-    : <PitchBar {...pitchBar} />}
-</slot>
-<script async is:inline set:html={getInlineClientJS()} />
-<ShopHeader {...shopHeader} client:sf="data:categories">
-  <Fragment slot="logo">
-    <a href="/">
-      <LogoHeading>
-        <Picture
-          src={settings.logo}
-          alt={settings.name}
-          widths={[480]}
-          fetchpriority="high"
-          loading="eager"
-          class="mx-auto max-w-[210px] hover:drop-shadow-sm"
-        />
-      </LogoHeading>
-    </a>
-  </Fragment>
-</ShopHeader>
+  <slot name="pitch-bar">
+    {(pitchBar.slides.length > 1 || isPreview)
+      ? <PitchBar {...pitchBar} client:sf="lazy" />
+      : <PitchBar {...pitchBar} />}
+  </slot>
+  <script async is:inline set:html={getInlineClientJS()} />
+  <ShopHeader {...shopHeader} atalhos={atalhos} escopoBusca={escopoBusca} client:sf="data:categories">
+    <Fragment slot="logo">
+      <a href="/">
+        <LogoHeading>
+          <Picture
+            src={settings.logo}
+            alt={settings.name}
+            widths={[480]}
+            fetchpriority="high"
+            loading="eager"
+            class="mx-auto max-w-[210px] hover:drop-shadow-sm"
+          />
+        </LogoHeading>
+      </a>
+    </Fragment>
+  </ShopHeader>
 </div>

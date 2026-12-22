@@ -45,7 +45,7 @@
       <ALink
         v-if="parsedButtonText"
         :href="buttonLink"
-        class="mt-7 min-w-[150px] ui-btn-lg ui-btn-contrast md:mt-10"
+        class="mt-7 min-w-[150px] self-start ui-btn-lg ui-btn-contrast md:mt-10"
       >
         {{ parsedButtonText }}
       </ALink>

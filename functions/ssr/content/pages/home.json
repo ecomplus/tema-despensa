@@ -13,7 +13,7 @@
         "href": "",
         "title": "Comida que você reconhece no rótulo",
         "subtitle": "Granolas, castanhas e mercearia com origem declarada e validade visível antes da compra.",
-        "buttonLink": "/s/granolas",
+        "buttonLink": "/granolas-e-cereais",
         "buttonText": "Ver granolas"
       },
       {
@@ -24,13 +24,55 @@
         "alt": "Potes de vidro com grãos, cereais e leguminosas alinhados em prateleira",
         "href": "",
         "title": "O que acaba todo mês não devia ser recomprado todo mês",
-        "subtitle": "Programe a reposição, escolha a cadência e economize até 15%. Pausa e cancelamento pelo painel, sem falar com ninguém.",
-        "buttonLink": "/assine",
+        "subtitle": "Programe a reposição e escolha de quanto em quanto tempo chega. Pausa e cancelamento pelo painel, sem falar com ninguém.",
+        "buttonLink": "/p/assinatura",
         "buttonText": "Assinar e economizar"
       }
     ]
   },
   "sections": [
+    {
+      "type": "c:categorias",
+      "title": "Do que você precisa — e do que não pode",
+      "items": [
+        {
+          "title": "Sem glúten",
+          "subtitle": "Mercearia inteira",
+          "href": "/mercearia?f%5Cspecifications.restricao.value=sem%20gluten",
+          "img": "/img/uploads/cat-mercearia-07.jpg"
+        },
+        {
+          "title": "Vegano",
+          "subtitle": "Sem origem animal",
+          "href": "/mercearia?f%5Cspecifications.restricao.value=vegano",
+          "img": "/img/uploads/cat-mercearia-03.jpg"
+        },
+        {
+          "title": "Integral",
+          "subtitle": "Grão inteiro",
+          "href": "/granolas-e-cereais?f%5Cspecifications.restricao.value=integral",
+          "img": "/img/uploads/cat-granolas-e-cereais-02.jpg"
+        },
+        {
+          "title": "Granolas",
+          "subtitle": "Tradicional e proteica",
+          "href": "/granolas-e-cereais?f%5Cspecifications.tipo.value=granola",
+          "img": "/img/uploads/cat-granolas-e-cereais-01.jpg"
+        },
+        {
+          "title": "Grãos e farinhas",
+          "subtitle": "Café, chia e amêndoas",
+          "href": "/graos-e-farinhas",
+          "img": "/img/uploads/cat-mercearia-06.jpg"
+        },
+        {
+          "title": "Óleos e temperos",
+          "subtitle": "Azeite e sal rosa",
+          "href": "/oleos-e-temperos",
+          "img": "/img/uploads/cat-mercearia-08.jpg"
+        }
+      ]
+    },
     {
       "type": "product-shelf",
       "collectionIdAndInfo": "6a6cef1c4043b535fb40472c:categories:Granolas e cereais:/granolas-e-cereais",
@@ -42,6 +84,31 @@
       "page": 1
     },
     {
+      "type": "c:beneficios",
+      "items": [
+        {
+          "title": "Restrição em destaque",
+          "subtitle": "Antes do preço",
+          "icon": "wheat-off"
+        },
+        {
+          "title": "Preço por 100 g",
+          "subtitle": "Para comparar pote com pacote",
+          "icon": "tag"
+        },
+        {
+          "title": "Cesta recorrente",
+          "subtitle": "Do tamanho da casa",
+          "icon": "calendar-sync"
+        },
+        {
+          "title": "Frete grátis",
+          "subtitle": "Acima de {frete}",
+          "icon": "truck"
+        }
+      ]
+    },
+    {
       "type": "c:nicho-alimenticio"
     },
     {
@@ -50,23 +117,23 @@
         {
           "img": "/img/uploads/banner-mercearia.jpg",
           "alt": "Potes de vidro com temperos, grãos e ervas",
-          "href": "/s/mercearia",
+          "href": "/mercearia",
           "title": "Mercearia",
           "subtitle": "Grãos, farinhas e temperos a granel"
         },
         {
           "img": "/img/uploads/banner-cestas.jpg",
           "alt": "Cesta de presente montada com biscoitos, doces e itens de mercearia",
-          "href": "/s/cestas",
-          "title": "Cestas e kits",
-          "subtitle": "Para presentear ou montar a sua"
+          "href": "/granolas-e-cereais?f%5Cspecifications.restricao.value=integral",
+          "title": "Integrais",
+          "subtitle": "Grão inteiro, para o café da manhã"
         },
         {
           "img": "/img/uploads/banner-assinatura.jpg",
           "alt": "Cereais e granola em potes de vidro, sem embalagem plástica",
-          "href": "/assine",
+          "href": "/p/assinatura",
           "title": "Assine e economize",
-          "subtitle": "Até 15% em itens de reposição"
+          "subtitle": "Desconto em itens de reposição"
         }
       ]
     },
@@ -84,7 +151,7 @@
       "type": "product-shelf",
       "collectionIdAndInfo": "6a6cef1c4043b535fb40472c:categories:Granolas e cereais:/granolas-e-cereais",
       "sort": "-price_discount",
-      "title": "Perto do vencimento, longe do lixo",
+      "title": "Em oferta",
       "isHeadless": false,
       "isShuffle": false,
       "limit": 8,

@@ -1,0 +1,69 @@
+---
+/*
+  FAIXA DE BENEFÍCIOS — variante Despensa (alimentos).
+
+  Fica logo abaixo do hero: é onde os líderes respondem frete, parcela e troca
+  antes de o cliente ter que procurar. Dois itens são de qualquer loja, os
+  outros dois são a objeção deste nicho.
+
+  Frete, Pix e parcela saem de `settings.json`, pelos marcadores `{frete}`,
+  `{pix}` e `{parcelas}`. Item com marcador sem valor configurado é omitido —
+  a faixa não promete condição que a loja não tem.
+*/
+import type { CmsFields, InferCmsOutput } from '@@sf/content';
+import { preencherCondicoes } from '~/lib/condicoes';
+
+/*
+  Ícone por chave: classe escrita no JSON do conteúdo não gera CSS. `export`
+  porque o Astro iça `cmsFields`, que não enxergaria uma constante local.
+*/
+export const icones = {
+  'wheat-off': 'i-lucide-wheat-off',
+  tag: 'i-lucide-tag',
+  'calendar-sync': 'i-lucide-calendar-sync',
+  truck: 'i-lucide-truck',
+};
+
+export const cmsFields = ({
+  items: {
+    widget: 'list',
+    label: { pt: 'Benefícios', en: 'Benefits' },
+    summary: '{{fields.title}}',
+    fields: {
+      title: {
+        widget: 'string',
+        label: { pt: 'Benefício', en: 'Benefit' },
+      },
+      subtitle: {
+        widget: 'string',
+        label: { pt: 'Apoio', en: 'Support text' },
+      },
+      icon: {
+        widget: 'select',
+        label: { pt: 'Ícone', en: 'Icon' },
+        options: Object.keys(icones),
+      },
+    },
+  },
+}) as const satisfies CmsFields;
+
+export type Props = InferCmsOutput<typeof cmsFields>;
+const items = preencherCondicoes(Astro.props.items || []);
+---
+
+{items.length > 0 && (
+  <section class="ui-section-slim">
+    <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3 border-y-2 border-dotted
+      border-base-300 py-5">
+      {items.map((item) => (
+        <li class="flex items-center gap-2.5">
+          <i class:list={[icones[item.icon as keyof typeof icones], 'shrink-0 text-xl text-secondary']}></i>
+          <div>
+            <p class="text-sm font-bold text-base-900">{item.title}</p>
+            {item.subtitle && <p class="text-xs text-base-600">{item.subtitle}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

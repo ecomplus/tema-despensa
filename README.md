@@ -48,16 +48,23 @@ O catálogo é remoto: sem uma loja E-Com Plus configurada (`npm run setup`), as
 vitrines de produto vêm vazias — o hero, os banners e a seção de nicho
 renderizam normalmente.
 
+## De onde vêm os dados
+
+- **A especificação vem do cadastro.** Card, ficha do produto e filtros leem
+  `product.specifications` por `src/lib/specs.ts` (restrição, peso, origem). Produto sem a chave
+  simplesmente não mostra o dado. Na demo quem preenche é
+  `demo-catalog/specs-curadas.mjs`.
+- **Busca e relacionados ficam no nicho** por `fixedParams` em
+  `content/pages/search.json`. A demo divide a loja 1011 com outros quinze
+  temas. Loja com catálogo próprio pode apagar esse campo.
+
 ## Pendências conhecidas
 
 - Logo e ícone são wordmarks SVG placeholder, com o texto em `<text>`. Ao
   definir a identidade, vetorizar o texto para não depender da fonte do
   dispositivo.
-- As rotas de filtro (`/s/sem-gluten`, `/s/mercearia`, `/assine`…) só respondem
-  depois que o catálogo tiver as categorias e especificações correspondentes.
-- Conjunto de ícones segue o padrão do starter (heroicons). Trocar por lucide
-  ou tabler exige adicionar `@iconify-json/<set>` às dependências — hoje só
-  heroicons, fa6-brands e logos vêm com `@cloudcommerce/storefront`.
+- "Quanto custam 100 g?" é calculado no build com preço e `peso` do catálogo.
+  Mudou preço no painel, a tabela só muda no próximo build estático. Em SSR é na hora.
 - A paleta do nicho, diferente da de beleza, não veio de levantamento de temas
   campeões — está marcada como `TODO: validar` em `brands.ts` e aqui.
 
